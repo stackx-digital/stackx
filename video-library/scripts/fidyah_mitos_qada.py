@@ -7,11 +7,16 @@ import numpy as np
 from PIL import Image, ImageDraw
 import imageio_ffmpeg
 import fidyah_siri3_ibu_hamil as V
+import fidyah_meta_ads as B                        # same animated white-to-blue website background as 'Tak pernah terlambat'
 from fidyah_siri3_ibu_hamil import (W, H, FPS, Y, CX, BLACK, BOLD, MED, SEMI, MONO, INK, GREY, YELLOW, RED, BLUE, PAPER,
                                     clamp, ease_out, back_out, q, life, place, text_at, text_img, highlight, marker_ellipse,
                                     marker_line, label, cutout, centered_label, drop, layer, load_sq, boil)
 
 DUR = 45.0
+GREY = (100, 116, 139)                                  # cool slate: readable on the blue background (replaces the warm grey)
+GREEN = (22, 150, 95)
+
+
 N = int(FPS * DUR)
 OUT = V.SP + f'mitos_qada_{V.FMT}_silent.mp4'
 CUTS = [0, 4.2, 9.0, 24.0, 32.0, 38.6]
@@ -49,7 +54,7 @@ def band(f, x0, x1, y0, y1, prog, color, alpha=210, seed=0):
     d.polygon([(x0, y0), (x0 + (x1 - x0) * prog, y0 + 3), (x0 + (x1 - x0) * prog, y1 - 2), (x0 + 4, y1)], fill=color + (alpha,))
     f.alpha_composite(lay)
 
-def tick_mark(f, cx, cy, prog, color=BLUE, w=9):
+def tick_mark(f, cx, cy, prog, color=GREEN, w=10):
     if prog <= 0: return
     lay = layer(); d = ImageDraw.Draw(lay)
     p1, p2, p3 = (cx - 24, cy), (cx - 7, cy + 20), (cx + 28, cy - 24)
@@ -112,7 +117,7 @@ def s_example(f, t, tq):
             d.text((40, 44 + i * 64), ln[:n], font=mono, fill=INK)
         cy = Y(390) - 180 * (1 - k)
         place(f, cutout(rc, border=0, angle=-1.5, seed=451), CX, cy, rc_a, 1.0, 452, t)
-        marker_ellipse(f, CX + 108, cy + 168, 104, 44, ease_out((tq - 28.2) / 0.5) * a, seed=453)
+        marker_ellipse(f, CX + 108, cy + 168, 104, 44, ease_out((tq - 28.2) / 0.5) * a, seed=453, color=RED)
     text_at(f, 'Lewat 3 tahun?', BLACK(60), CX, Y(780), INK, a * clamp((tq - 29.0) / 0.2), anchor='c', seed=454, t=t)
     highlight(f, BLACK(110), CX, Y(890 + 8), 'RM84', 'RM84', ease_out((tq - 30.0) / 0.4) * a, seed=455, anchor='c')
     text_at(f, 'RM84', BLACK(110), CX, Y(890), INK, a * clamp((tq - 29.6) / 0.2), anchor='c', seed=456, t=t)
@@ -121,7 +126,7 @@ def s_example(f, t, tq):
 # ---------- 5. verdict ----------
 def stamp(text, w=560, h=200):
     im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((10, 10, w - 10, h - 10), 22, outline=RED + (255,), width=12)
+    d.rounded_rectangle((10, 10, w - 10, h - 10), 22, fill=(252, 250, 245, 255), outline=RED + (255,), width=12)
     d.rounded_rectangle((30, 30, w - 30, h - 30), 12, outline=RED + (255,), width=4)
     d.text((w / 2, h / 2 + 4), text, font=BLACK(118), fill=RED + (255,), anchor='mm')
     return im.rotate(-7, expand=True, resample=Image.BICUBIC)
@@ -156,7 +161,7 @@ def s_outro(f, t, tq):
 
 def render(t):
     tq = q(t)
-    f = V.PAPER_IMG.copy()
+    f = B.bg(t)
     if t < 4.6: s_hook(f, t, tq)
     if 4.0 <= t < 9.4: s_title(f, t, tq)
     if 8.8 <= t < 24.4: s_timeline(f, t, tq)
@@ -169,10 +174,8 @@ def render(t):
         w, h = int(W / z), int(H / z)
         f = f.crop(((W - w) // 2, (H - h) // 2, (W - w) // 2 + w, (H - h) // 2 + h)).resize((W, H), Image.BILINEAR)
     arr = np.asarray(f.convert('RGB')).astype('float32')
-    g = V.GRAIN[math.floor(t * 12) % 4]
-    arr += np.repeat(np.repeat(g, 2, 0), 2, 1)[:H, :W, None]
     fade = clamp((t - (DUR - 0.6)) / 0.6)
-    if fade > 0: arr = arr * (1 - fade) + np.array(PAPER, 'float32') * fade
+    if fade > 0: arr = arr * (1 - fade) + np.array((248, 251, 255), 'float32') * fade
     return Image.fromarray(arr.clip(0, 255).astype('uint8'))
 
 if __name__ == '__main__':
