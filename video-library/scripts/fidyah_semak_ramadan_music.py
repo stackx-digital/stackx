@@ -1,4 +1,4 @@
-# Music bed for 'Semak sebelum Ramadan' checklist video (35s)
+# Music bed for 'Semak sebelum Ramadan' checklist video (40s)
 import os
 LIB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # video-library/
 ASSETS = os.path.join(LIB, 'assets') + '/'
@@ -7,7 +7,7 @@ OUT = os.path.join(LIB, 'output') + '/'
 os.makedirs(OUT, exist_ok=True)
 import numpy as np, wave, subprocess, imageio_ffmpeg
 
-SR, DUR = 44100, 35.0
+SR, DUR = 44100, 40.0
 N = int(SR * DUR)
 SP = OUT
 rng = np.random.default_rng(21)
@@ -72,13 +72,13 @@ prog = [(41, (65, 69, 72)), (48, (64, 67, 72)), (50, (62, 65, 69)), (46, (62, 65
 def chord_at(t): return prog[int(t // 2) % 4]
 
 # --- arrangement for Siri Fidyah 4/5 (cuts at 3.5, 13, 27, 40, 45.5)
-CUTS = [4.0, 24.5, 29.5]
-for bar in range(0, 18):
+CUTS = [4.0, 24.5, 34.0]
+for bar in range(0, 21):
     st = bar * 2.0
     root, notes = chord_at(st)
     add(pad(notes, 2.4, 0.035 if st < 4.0 else 0.03), st, 1.0, 0.5)
-add(pad((65, 69, 72, 77), 5.0, 0.05), 29.5)
-for i in range(int(29.5 / 0.125)):
+add(pad((65, 69, 72, 77), 5.0, 0.05), 34.0)
+for i in range(int(34.0 / 0.125)):
     st = i * 0.125
     if st < 1.0: continue
     step16 = st >= 10.6
@@ -87,9 +87,9 @@ for i in range(int(29.5 / 0.125)):
     seq = [notes[0], notes[1], notes[2], notes[1] + 12, notes[2], notes[1], notes[0] + 12, notes[2]]
     m = seq[(i // (1 if step16 else 2)) % 8] + 12
     gain = 0.11 if step16 else 0.14
-    if 27.0 < st < 29.5: gain *= 1 + (st - 27.0) * 0.3
+    if 31.5 < st < 34.0: gain *= 1 + (st - 31.5) * 0.3
     add(tone(hz(m), 0.3, harms=5, decay=14), st, gain, 0.3 + 0.4 * ((i // 2) % 2))
-for b in range(int(4.0 / BEAT), int(29.5 / BEAT)):
+for b in range(int(4.0 / BEAT), int(34.0 / BEAT)):
     st = b * BEAT
     add(kick(), st, 0.55)
     if b % 2: add(clap(), st, 0.5, 0.5)
@@ -99,7 +99,7 @@ for b in range(int(4.0 / BEAT), int(29.5 / BEAT)):
     for h in (0, 0.25):
         add(tone(hz(root), 0.24, harms=3, decay=5), st + h, 0.22 if h else 0.28)
 for k in range(8):
-    add(clap(), 28.7 + k * 0.125, 0.25 + k * 0.05, 0.5)
+    add(clap(), 33.2 + k * 0.125, 0.25 + k * 0.05, 0.5)
 for b in range(1, int(4.0 / BEAT)):
     add(tone(hz(38), 0.4, harms=2, decay=6), b * BEAT, 0.18)
 add(riser(1.0), 3.0, 0.6)
@@ -107,7 +107,7 @@ for c, g in zip(CUTS, (0.35, 0.3, 0.35, 0.4, 0.3)):
     add(riser(1.4), c - 1.4, 0.7)
     add(impact(), c, g)
 # bells: RM84 appears on the calculator, and the outro
-for st, m_ in ((25.0, 84), (25.25, 88), (25.5, 91), (30.0, 77), (30.25, 81), (30.5, 84), (30.8, 89)):
+for st, m_ in ((31.5, 84), (31.75, 88), (32.0, 91), (34.4, 77), (34.65, 81), (34.9, 84), (35.2, 89)):
     add(tone(hz(m_), 1.6, harms=3, decay=3.0), st, 0.12, 0.5)
 
 # --- reverb
