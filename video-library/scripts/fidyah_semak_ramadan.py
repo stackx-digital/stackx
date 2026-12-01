@@ -1,4 +1,4 @@
-"""Video 'Semak sebelum Ramadan' (checklist + simulasi kalkulator di laman web, ~40s) from the maroon 'Ramadan dah nak dekat' poster angle.
+"""Video 'Semak sebelum Ramadan' (checklist + simulasi kalkulator di laman web, ~28s fast cut) from the maroon 'Ramadan dah nak dekat' poster angle.
 Apple-style light brand background (same as 'Tak pernah terlambat'), laid out in the Meta safe box.
 FMT=916 (1080x1920 Reels/Stories) or FMT=45 (1080x1350 Feed).
 Usage: FMT=916 python3 fidyah_semak_ramadan.py [preview seconds ...]"""
@@ -10,11 +10,11 @@ import fidyah_meta_ads as B
 from fidyah_meta_ads import (W, H, FPS, Y, sprite, place, life, layer, alpha_img, font, clamp, ease_out, ease_io,
                              BLUE, SKY, NAVY, GREY, PURE, LINE, TINT, H2, BIG, TINY, wrap, CAP)
 
-DUR = 40.0
+DUR = 28.5
 N = int(FPS * DUR)
 OUT = B.SP + f'semak_ramadan_{B.FMT}.mp4'
 WAV = B.SP + 'music_semak_ramadan.wav'
-CUT = [0, 4.2, 24.6, 34.0]          # hook, checklist, calculator simulation, outro
+CUT = [0, 3.0, 16.0, 23.2]          # hook, checklist, calculator simulation, outro
 GOLD = (242, 190, 92)
 
 def top_pill(f, a, s='BAYAR FIDYAH ONLINE'):
@@ -51,9 +51,9 @@ def scene_hook(f, t):
     sway = math.sin(t * 1.6) * 6
     place(f, MOON, W / 2, Y(230) + sway, a, s, b)
     place(f, sprite('Ramadan', BIG), W / 2, Y(500), a, s, b)
-    ka, kb, ks = life(t, 0.5, e, fin=0.6, fout=0.4)
+    ka, kb, ks = life(t, 0.3, e, fin=0.5, fout=0.4)
     place(f, sprite('dah nak dekat.', BIG, grad='green'), W / 2, Y(620), ka, ks, kb)
-    la, lb, ls = life(t, 1.3, e, fin=0.6, fout=0.4)
+    la, lb, ls = life(t, 0.8, e, fin=0.5, fout=0.4)
     place(f, sprite('Hutang puasa dah disemak?', font('InterDisplay-SemiBold', 50), GREY), W / 2, Y(790), la, ls, lb)
 
 # ---------- 2. the checklist ----------
@@ -66,9 +66,9 @@ def card_bg():
     ImageDraw.Draw(im).rounded_rectangle((30, 30, 30 + CARD_W, 30 + CARD_H), 38, fill=PURE, outline=LINE, width=2)
     return im
 CARD = card_bg()
-QS = [(["Ada puasa yang", 'belum diganti?'], "Qada' dahulu sebelum Ramadan tiba", 4.5),
-      (["Qada' tertangguh melepasi", 'Ramadan lepas?'], 'Fidyah berganda ikut bilangan tahun', 10.7),
-      (['Ada keluarga uzur atau', 'yang telah tiada?'], 'Fidyah boleh dibayar bagi pihak mereka', 16.9)]
+QS = [(["Ada puasa yang", 'belum diganti?'], "Qada' dahulu sebelum Ramadan tiba", 3.3),
+      (["Qada' tertangguh melepasi", 'Ramadan lepas?'], 'Fidyah berganda ikut bilangan tahun', 7.4),
+      (['Ada keluarga uzur atau', 'yang telah tiada?'], 'Fidyah boleh dibayar bagi pihak mereka', 11.5)]
 QF = font('InterDisplay-Bold', 42)
 def chip_img(text):
     fnt = font('Inter-SemiBold', 29); w = int(fnt.getlength(text)) + 56
@@ -96,31 +96,31 @@ def scene_check(f, t):
     a, b, s = life(t, s0, e)
     place(f, sprite('Semak sebelum Ramadan', font('Inter-SemiBold', 36), BLUE), W / 2, Y(40), a, 1, b)
     for i, (lines, res, t0) in enumerate(QS):
-        ka, kb, ks = life(t, t0, e, fin=0.7)
+        ka, kb, ks = life(t, t0, e, fin=0.5)
         if ka <= 0.01: continue
         y0 = 110 + i * 285                                           # card top inside the 1000px box
         place(f, CARD, W / 2, Y(y0 + CARD_H / 2), ka, ks, kb)
         left = W / 2 - CARD_W / 2
-        done = t >= t0 + 1.7
-        pulse = 1 + (0.18 * math.sin(clamp((t - t0 - 1.7) / 0.35) * math.pi) if done else 0)
+        done = t >= t0 + 1.1
+        pulse = 1 + (0.18 * math.sin(clamp((t - t0 - 1.1) / 0.35) * math.pi) if done else 0)
         place(f, badge(i + 1, done), left + 92, Y(y0 + 100), ka, pulse, kb)
         for j, ln in enumerate(lines):
             spr = sprite(ln, QF, NAVY)
             place(f, spr, left + 170 + spr.width / 2 - 40, Y(y0 + 66 + j * 54), ka, 1, kb)
-        ca, cb, cs = life(t, t0 + 1.8, e, fin=0.6)
+        ca, cb, cs = life(t, t0 + 1.2, e, fin=0.5)
         ch = CHIPS[i]
         place(f, ch, left + 170 + ch.width / 2 - 4 + (1 - ca) * 40, Y(y0 + 196), ca, cs, cb)
 
 # ---------- 3. simulation of the real calculator (mobile view of bayarfidyahonline.com) ----------
 SCR_W, SCR_H, UI_SC = B.SCR_W, B.SCR_H, B.UI_SC
 # (seconds after the scene starts, screenshot index, tap position in the 1170x2532 screenshot)
-SIM_TAPS = [(1.6, 1, (580, 990)),                                          # pick the category: Lewat qada' puasa
-            *[(2.9 + j * 0.45, 2 + j, (1001, 1266)) for j in range(6)],    # days 2 -> 7
-            (6.1, 8, (1001, 1518)), (6.9, 9, (1001, 1518))]                # delay multiplier 1 -> 2 -> 3 years
+SIM_TAPS = [(1.0, 1, (580, 990)),                                          # pick the category: Lewat qada' puasa
+            *[(1.8 + j * 0.32, 2 + j, (1001, 1266)) for j in range(6)],    # days 2 -> 7
+            (4.1, 8, (1001, 1518)), (4.75, 9, (1001, 1518))]                # delay multiplier 1 -> 2 -> 3 years
 def phone_sim(f, t, a, b, X, Y_, s0):
     if a <= 0.01: return
     lay = layer(); d = ImageDraw.Draw(lay)
-    rise = int(110 * (1 - ease_out((t - s0) / 0.9)))
+    rise = int(110 * (1 - ease_out((t - s0) / 0.6)))
     x0, y0 = X, Y_ + rise
     x1, y1 = x0 + SCR_W + 32, y0 + SCR_H + 32
     d.rounded_rectangle((x0 + 8, y0 + 24, x1 + 8, y1 + 24), 62, fill=(15, 40, 80, 30))
@@ -139,13 +139,13 @@ def phone_sim(f, t, a, b, X, Y_, s0):
     if b > 0.3: lay = lay.filter(ImageFilter.GaussianBlur(b * 0.5))
     f.alpha_composite(alpha_img(lay, a))
 
-SIM_STEPS = [('1', 'Pilih kategori', "Lewat qada' puasa", 1.6), ('2', 'Masukkan hari', '7 hari ditinggalkan', 2.9),
-             ('3', 'Tambah gandaan', 'Lewat 3 tahun', 6.1)]
+SIM_STEPS = [('1', 'Pilih kategori', "Lewat qada' puasa", 1.0), ('2', 'Masukkan hari', '7 hari ditinggalkan', 1.8),
+             ('3', 'Tambah gandaan', 'Lewat 3 tahun', 4.1)]
 def scene_calc(f, t):
     s0, e = CUT[2], CUT[3] + 0.3
     a, b, s = life(t, s0, e)
     place(f, sprite('Kira di laman web', font('Inter-SemiBold', 36), BLUE), 330, Y(40), a, 1, b)
-    pa, pb, _ = life(t, s0, e, fin=0.9)
+    pa, pb, _ = life(t, s0, e, fin=0.6)
     phone_sim(f, t, pa, pb, 610, Y(100), s0)
     hf, sf = font('InterDisplay-Bold', 40), font('Inter-Medium', 27)
     for i, (n, ttl, sub, st) in enumerate(SIM_STEPS):
@@ -158,7 +158,7 @@ def scene_calc(f, t):
         d.text((134, y + 2), ttl, font=hf, fill=NAVY + (255,), anchor='lt')
         d.text((134, y + 56), sub, font=sf, fill=GREY + (255,), anchor='lt')
         f.alpha_composite(alpha_img(lay, sa))
-    ra, rb, rs = life(t, s0 + 7.0, e, fin=0.6)
+    ra, rb, rs = life(t, s0 + 5.2, e, fin=0.5)
     place(f, sprite('Jumlah fidyah', font('Inter-Medium', 32), GREY), 250, Y(720), ra, 1, rb)
     place(f, sprite('RM84', font('InterDisplay-Bold', 130), grad='green'), 250, Y(810), ra, rs, rb)
     place(f, sprite('7 hari × RM4 × 3 tahun', font('Inter-Medium', 28), GREY), 250, Y(900), ra, 1, rb)
@@ -177,13 +177,13 @@ def scene_outro(f, t):
     a, b, s = life(t, s0, DUR + 1)
     top_pill(f, a)
     for i, ln in enumerate(['Jangan Tangguh,', 'Puasa Hutang kita', 'Dengan Allah']):
-        ka, kb, ks = life(t, s0 + 0.2 + i * 0.3, DUR + 1)
+        ka, kb, ks = life(t, s0 + 0.15 + i * 0.25, DUR + 1)
         place(f, sprite(ln, H2, grad='green' if i == 2 else None), W / 2, Y(220 + i * 100), ka, ks, kb)
-    pa = life(t, s0 + 1.3, DUR + 1)[0]
-    x = max(0, t - s0 - 1.3)
-    sp = 1 - math.exp(-x * 9) * math.cos(x * 20) if t >= s0 + 1.3 else 0
+    pa = life(t, s0 + 1.1, DUR + 1)[0]
+    x = max(0, t - s0 - 1.1)
+    sp = 1 - math.exp(-x * 9) * math.cos(x * 20) if t >= s0 + 1.1 else 0
     place(f, PILL, W / 2, Y(620), pa, max(0.01, sp))
-    la, lb, _ = life(t, s0 + 1.9, DUR + 1)
+    la, lb, _ = life(t, s0 + 1.7, DUR + 1)
     place(f, sprite('Platform oleh', TINY, GREY), W / 2, Y(790), la, 1, lb)
     place(f, B.LOGO, W / 2, Y(880), la, 1, lb)
 
