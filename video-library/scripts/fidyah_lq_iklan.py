@@ -315,4 +315,4 @@ NAMA = {'v1': 'p_h1_hutang_tahun_lepas', 'v2': 'p_h2_tangguh_fidyah_naik', 'v3':
 if __name__ == '__main__':
     DUR, render, cuts, spark, bpm = {'v1': mk_v1, 'v2': mk_v2, 'v3': mk_v3, 'v4': mk_v4, 'v5': mk_v5, 'v6': mk_v6}[TAG]()
     run(render, DUR, OUTD + f'lq_{TAG}_{NAMA[TAG]}_{B.FMT}.mp4', OUTD + f'music_lq_{TAG}.wav', f'lq{TAG}',
-        lambda w: music_akustik(w, DUR, cuts, spark, bpm))
+        lambda w: subprocess.run([sys.executable, os.path.join(HERE, 'musik_insaf.py'), w, str(DUR), ','.join(str(c) for c in cuts), str(spark), str(bpm)], check=True, capture_output=True))
