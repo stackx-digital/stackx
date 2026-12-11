@@ -21,7 +21,9 @@ Gambar ringkas: `assets/kempen/matriks_kempen_uzur.png` (dijana oleh `scripts/fi
 | **Ad 3** | Product · Hook 1 | "RM120 untuk satu Ramadan mak. Kira sendiri." | Kira sendiri, simulasi kalkulator sebenar (24.6s) | `fidyah_uzur_v5_kira_sendiri.py` |
 | **Ad 4** | Problem · Hook 2 | "Ayah dah 80, tak boleh puasa lagi." | Chat keluarga (28s) | `fidyah_uzur_v2_chat.py` |
 | **Ad 5** | Solution · Hook 2 | "3 perkara tentang fidyah warga emas yang ramai tak tahu." | Tiga perkara, kad bergerak (26s) | `fidyah_uzur_v4_tiga_perkara.py` |
-| **Ad 6** | Product · Hook 2 | "Mak dah tak larat puasa tahun ni..." | Chat warga emas (sedia ada, 41.7s; versi VO 43s) | `fidyah_siri1_warga_emas.py` |
+| **Ad 6** | Product · Hook 2 | "Aisyah bayarkan fidyah untuk mak. Tahun ni, mak tak larat puasa." | Animasi komik Aisyah dan mak, dengan skrin kalkulator sebenar (40s) | `fidyah_uzur_v6_aisyah_mak.py` |
+
+Cadangan simpanan: video chat warga emas sedia ada (Siri 1, 41.7s) boleh menggantikan Ad 6 jika perlu (`fidyah_siri1_warga_emas.py`).
 
 Semua video ada saiz 9:16 (Reels, Stories) dan 4:5 (Feed), dengan muzik dijana oleh kod dan teks di skrin.
 
@@ -78,7 +80,16 @@ Ramai anak lalui perkara yang sama. Jom semak apa yang boleh dibuat 👉 www.bay
 👉 www.bayarfidyahonline.com
 ```
 
-**Ad 6** · guna `copywriting-siri1-warga-emas.md` teks A. Tajuk: *Anak boleh bayarkan fidyah mak*
+**Ad 6** · tajuk: *Anak boleh bayarkan fidyah mak*
+```
+Mak dah 78 tahun. Tahun ni, mak tak larat berpuasa lagi... 🤍
+
+Aisyah tahu: bagi warga emas yang uzur, cukup dengan fidyah. Dia buka laman web, pilih "Warga emas / uzur", masukkan 30 hari. Jumlah terus dikira: RM120.
+
+Bayar FPX, kad atau QR. Resit terus ke emel. Selesai untuk mak.
+(Kisah ilustrasi.)
+👉 www.bayarfidyahonline.com
+```
 
 CTA: **Ketahui Lebih Lanjut** untuk Ad 1, 2, 4, 5. Ad 3 dan 6 boleh guna butang bayar atau derma jika tersedia.
 Nama iklan: `P-H1-ApaBoleh`, `S-H1-QadaFidyah`, `Pr-H1-KiraSendiri`, `P-H2-ChatKeluarga`, `S-H2-TigaPerkara`, `Pr-H2-ChatMak`.
@@ -98,4 +109,4 @@ Hasilnya di `assets/fid/ui_uzur/`. Jumlah di laman **beranimasi mengira naik**, 
 - **Syariah:** minta penasihat syariah ihsanku mengesahkan: (1) warga emas uzur dan tiada harapan ganti kemudian, fidyah sahaja tanpa qada'; (2) anak boleh membayar bagi pihak ibu bapa yang masih hidup; (3) pembahagian "ada harapan / tiada harapan" dalam Ad 2.
 - Dakwaan "RM4 sehari = secupak beras" mengikut kadar di laman. Kadar sebenar boleh berbeza ikut negeri.
 - Watak dan perbualan dalam Ad 4 dan Ad 6 ialah contoh ilustrasi, bukan testimoni sebenar.
-- Ad 6 menggunakan video lama yang bergaya sama (chat story) dengan Ad 4. Jika mahu hook yang lebih berbeza, ganti dengan video Product baharu.
+- Ad 6 ialah animasi komik, jadi gayanya berbeza daripada Ad 4 (chat story). Watak Aisyah ialah watak rekaan, jadi labelkan sebagai kisah ilustrasi.

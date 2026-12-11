@@ -93,7 +93,7 @@ ADS = [  # (ad no, col, row, thumb file, hook, asset)
     (3, 2, 0, 'uzur5_916_2.0.jpg', 'RM120 untuk satu Ramadan mak. Kira sendiri.', 'VIDEO · KIRA SENDIRI'),
     (4, 0, 1, 's1_916_1.8.jpg', 'Ayah dah 80, tak boleh puasa lagi.', 'VIDEO · CHAT KELUARGA'),
     (5, 1, 1, 'uzur4_916_2.5.jpg', '3 perkara tentang fidyah warga emas yang ramai tak tahu.', 'VIDEO · TIGA PERKARA'),
-    (6, 2, 1, 's1_916_2.6.jpg', 'Mak dah tak larat puasa tahun ni...', 'VIDEO · CHAT WARGA EMAS (SEDIA ADA)')]
+    (6, 2, 1, 'uzur6_916_5.0.jpg', 'Aisyah bayarkan fidyah untuk mak. Tahun ni, mak tak larat puasa.', 'VIDEO · KOMIK AISYAH & MAK')]
 CH, ROWY = 540, [820, 1400]
 for r, y0 in enumerate(ROWY):
     text(110, y0 + 230, 'HOOK', M(34), INK, 'la'); text(110, y0 + 272, str(r + 1), M(34), INK, 'la')
