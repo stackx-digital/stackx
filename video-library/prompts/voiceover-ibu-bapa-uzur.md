@@ -1,4 +1,4 @@
-# Voiceover ElevenLabs: ad set 2 (anak jaga ibu bapa uzur), 5 video
+# Voiceover ElevenLabs: ad set 2 (anak jaga ibu bapa uzur), 6 video
 
 Selari dengan skrip dalam `scripts/fidyah_uzur_v*.py`. Setiap video ada teks untuk **Eleven v3** (tag nada) dan **Multilingual v2** (jeda tepat).
 Selepas jana, hantar fail MP3 supaya masa video diselaraskan dengan audio, seperti video lain.
@@ -193,6 +193,55 @@ Buka laman web. <break time="0.4s" /> Pilih kategori... <break time="0.2s" /> wa
 Masukkan hari... <break time="0.2s" /> tiga puluh hari. <break time="0.6s" />
 Jumlahnya... <break time="0.3s" /> seratus dua puluh ringgit. <break time="0.5s" />
 Bayar guna FPX, kad atau QR. <break time="0.3s" /> Resit terus ke emel. <break time="0.8s" />
+Jangan tangguh. <break time="0.3s" /> Puasa, hutang kita dengan Allah. <break time="0.4s" />
+Bayar fidyah online dot com.
+```
+
+---
+
+## Video 6: Chat warga emas "Mak dah tak larat puasa tahun ni..." (41.7 saat, Product · Hook 2)
+
+Video sedia ada (Siri 1). Skripnya sama dengan `voiceover-siri1-warga-emas.md`. Jika anda sudah jana audio daripada skrip ini, tidak perlu jana semula.
+
+**Jadual masa**
+
+| Masa | Babak di skrin | Bacaan |
+|---|---|---|
+| 0.0 – 3.4 | Hook + notifikasi | Mak dah tak larat puasa tahun ni... |
+| 3.4 – 13.0 | Chat Kak Long, Angah, Adik | Umur mak dah tujuh puluh lapan. Doktor pun kata, mak tak boleh puasa lagi. Jadi... kena ganti ke nanti? |
+| 13.0 – 19.0 | Kad "Warga emas uzur" | Bagi warga emas yang uzur, dan tiada harapan untuk ganti... tak perlu qadak. Bayar fidyah sahaja. |
+| 19.0 – 27.0 | Kira + kad RM120 | Kiranya mudah. Sehari, secupak beras, empat ringgit. Tiga puluh hari... seratus dua puluh ringgit. |
+| 27.0 – 35.5 | Pautan + "Dah bayar" | Anak-anak boleh bayarkan untuk mak, terus dari telefon. Resit pun terus masuk emel. |
+| 35.7 – 41.7 | Penutup siri | Jangan tangguh. Puasa, hutang kita dengan Allah. Bayar fidyah online dot com. |
+
+**Eleven v3 (dengan tag nada)**
+
+```
+[sad] Mak dah tak larat puasa tahun ni...
+[soft] Umur mak dah tujuh puluh lapan. Doktor pun kata, mak tak boleh puasa lagi.
+[curious] Jadi... kena ganti ke nanti?
+
+[calm] Bagi warga emas yang uzur, dan tiada harapan untuk ganti... tak perlu qadak. Bayar fidyah sahaja.
+
+[clear] Kiranya mudah. Sehari, secupak beras, empat ringgit.
+Tiga puluh hari... [emphasis] seratus dua puluh ringgit.
+
+[warm] Anak-anak boleh bayarkan untuk mak, terus dari telefon. Resit pun terus masuk emel.
+
+[warm] Jangan tangguh. Puasa, hutang kita dengan Allah.
+Bayar fidyah online dot com.
+```
+
+**Multilingual v2 (dengan jeda tepat)**
+
+```
+Mak dah tak larat puasa tahun ni... <break time="1.0s" />
+Umur mak dah tujuh puluh lapan. <break time="0.3s" /> Doktor pun kata, mak tak boleh puasa lagi. <break time="0.5s" />
+Jadi... kena ganti ke nanti? <break time="1.2s" />
+Bagi warga emas yang uzur, dan tiada harapan untuk ganti... <break time="0.3s" /> tak perlu qadak. Bayar fidyah sahaja. <break time="1.0s" />
+Kiranya mudah. <break time="0.3s" /> Sehari, secupak beras, empat ringgit. <break time="0.4s" />
+Tiga puluh hari... <break time="0.3s" /> seratus dua puluh ringgit. <break time="1.2s" />
+Anak-anak boleh bayarkan untuk mak, terus dari telefon. <break time="0.3s" /> Resit pun terus masuk emel. <break time="1.0s" />
 Jangan tangguh. <break time="0.3s" /> Puasa, hutang kita dengan Allah. <break time="0.4s" />
 Bayar fidyah online dot com.
 ```
